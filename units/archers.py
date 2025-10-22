@@ -1,4 +1,4 @@
-from units.base_unit import Unit
+from .base_unit import Unit
 
 class Archer(Unit):
     def __init__(self, position=(0, 0)):

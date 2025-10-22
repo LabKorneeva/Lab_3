@@ -12,9 +12,9 @@ class Base:
         if len(self.units) < self.max_units:
             # Ищем свободную позицию рядом с базой
             base_x, base_y = self.position
-            positions_to_try = []
             
-            # Сначала пробуем все соседние клетки
+            # Пробуем позиции вокруг базы
+            positions_to_try = []
             for dx in [-1, 0, 1]:
                 for dy in [-1, 0, 1]:
                     if dx == 0 and dy == 0:
@@ -22,7 +22,7 @@ class Base:
                     new_x, new_y = base_x + dx, base_y + dy
                     positions_to_try.append((new_x, new_y))
             
-            # Пробуем позиции в случайном порядке
+            # Перемешиваем позиции для случайности
             import random
             random.shuffle(positions_to_try)
             

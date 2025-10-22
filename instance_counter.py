@@ -1,3 +1,4 @@
+# instance_counter.py
 import json
 import os
 
@@ -10,7 +11,7 @@ class InstanceCounter:
         if class_name not in InstanceCounter._instances:
             InstanceCounter._instances[class_name] = 0
         InstanceCounter._instances[class_name] += 1
-        self._save_to_file()
+        InstanceCounter.save()
     
     def __del__(self):
         class_name = self.__class__.__name__
@@ -18,16 +19,16 @@ class InstanceCounter:
             InstanceCounter._instances[class_name] -= 1
             if InstanceCounter._instances[class_name] <= 0:
                 del InstanceCounter._instances[class_name]
-            self._save_to_file()
+            InstanceCounter.save()
     
     @classmethod
     def get_instance_count(cls, class_name=None):
         if class_name:
             return InstanceCounter._instances.get(class_name, 0)
-        return InstanceCounter._instances
+        return InstanceCounter._instances.copy()
     
     @classmethod
-    def _save_to_file(cls):
+    def save(cls):
         try:
             with open(cls._filename, 'w') as f:
                 json.dump(cls._instances, f, indent=2)
@@ -39,6 +40,7 @@ class InstanceCounter:
         try:
             if os.path.exists(cls._filename):
                 with open(cls._filename, 'r') as f:
-                    cls._instances = json.load(f)
+                    data = json.load(f)
+                    cls._instances = {k: int(v) for k, v in data.items()}
         except Exception as e:
             print(f"Error loading instance count: {e}")

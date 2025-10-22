@@ -1,4 +1,4 @@
-from units.base_unit import Unit
+from .base_unit import Unit
 
 class Healer(Unit):
     def __init__(self, position=(0, 0)):
@@ -6,10 +6,12 @@ class Healer(Unit):
         self.heal_power = 20
         
     def get_symbol(self):
-        return 'H'
+        return 'L'
     
     def heal_unit(self, target_unit):
         if self.alive and target_unit.alive:
+            old_health = target_unit.health
             target_unit.heal(self.heal_power)
-            return f"Healed {target_unit.__class__.__name__} for {self.heal_power} HP"
+            actual_heal = target_unit.health - old_health
+            return f"Healed {target_unit.__class__.__name__} for {actual_heal} HP"
         return "Cannot heal"
